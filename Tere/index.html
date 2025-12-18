@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Teshita 💙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul-principal: #0a3d62;
+      --azul-claro: #74b9ff;
+      --azul-suave: #dff1ff;
+      --blanco: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--azul-principal), var(--azul-claro));
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--blanco);
+      padding: 15px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      max-width: 430px; /* iPhone */
+      width: 100%;
+      padding: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 300;
+      margin-bottom: 20px;
+      color: var(--azul-suave);
+      font-size: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .letter {
+      background: var(--blanco);
+      color: #2c3e50;
+      padding: 20px;
+      border-radius: 18px;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .signature {
+      margin-top: 20px;
+      text-align: right;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--azul-principal);
+    }
+
+    .heart-center {
+      text-align: center;
+      font-size: 2rem;
+      margin-top: 15px;
+      animation: pulse 1.5s infinite;
+    }
+
+    footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--azul-suave);
+    }
+
+    /* corazones flotando */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música de fondo (iPhone requiere interacción) -->
+  <audio id="music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" onclick="document.getElementById('music').play()">
+    <h1>Para Teshita 💙</h1>
+    <h2>Toca la pantalla para que suene nuestra cancion</h2>
+
+    <!-- Galería de fotos -->
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Mi mujer">
+      <img src="foto2.jpg" alt="Mi niña">
+      <img src="foto3.jpg" alt="Mi coshita">
+      <img src="foto4.jpg" alt="Nosotros de chiquitos">
+    </div>
+
+    <div class="letter">
+      <p>Mi amor,</p>
+      <p>
+        Desde que llegaste a mi vida, todo se volvió más bonito y más tranquilo, llegaste tu teresa y le agradezco a la vida y principalmente a Dios por poner a semejante mujer en mi camino, que la voy a querer, y me porpongo a quererla ,amarla y respetarla quizas sea muy temprano para decirlo pero desde que te vi, y nos vimos cada vez mas siento que quiero estar contigo y a tu lado todo seria mas bonito, aprecio tanto que te des cuenta de que realmente estas hablando con un hombre que sabe lo que quiere y que sabe lo que tiene enfrente una mujer valiosa como lo eres tu 
+      </p>
+      <p>
+        Gracias por darme la oportunidad de conocerte, de hablar contigo, no me cansare de decirtelo que dejate conquistar que yo mi reina te seguire conquistando cada dia y cada vez mas , dejame demostrarte que habemos hombres buenos, que quiero darte la mejor version de mi, si.. me da un poco de miedo y asusta por que esa version de mi es la mejor de este mundo por que entrega alma y corazon , se lo que esta dispuesto a dar y anhelo con todo mi corazon que se cumpla lo que mas quiero que es conquistarte, y empezar el 2026 juntos
+      </p>
+      <p>
+        palabras Dejate querer y el mundo lo pongo a tus pies.
+      </p>
+      <div class="signature">Con todo mi amor,<br><strong>Jhoss</strong></div>
+    </div>
+
+    <div class="heart-center">💙</div>
+
+    <footer>Para Tess</footer>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💙';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
